@@ -29,10 +29,18 @@
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
       }
+      [data-dpad], [data-dpad] * {
+        touch-action: none;
+      }
     </style>
     <script>
       document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+      // holding an arrow must keep digging: don't let the browser claim the touch for a
+      // long-press, scroll or zoom gesture (that cancels the press after about half a second)
+      document.addEventListener('touchstart', function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-dpad]')) e.preventDefault();
+      }, { passive: false });
     </script>
   <link rel="icon" href="./favicon.ico"/></head>
 
@@ -41,6 +49,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="./expo/static/js/web/index-0d7d759f5003496fbeac6d52e8bc0bc8.js" defer></script>
+  <script src="./expo/static/js/web/index-ef9908ff43917ad8f8808d7f3e181a6e.js" defer></script>
 </body>
 </html>
