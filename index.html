@@ -23,7 +23,17 @@
         height: 100%;
         flex: 1;
       }
+      * {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
     </style>
+    <script>
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    </script>
   <link rel="icon" href="./favicon.ico"/></head>
 
   <body style="background:#8FD8FF">
